@@ -1,0 +1,43 @@
+{
+  "login": {
+    "title": "Login quick and easy.",
+    "subtitle": "Login and continue your social journey.",
+    "emailLabel": "User name or Email",
+    "passwordLabel": "Password",
+    "loginButton": "Login",
+    "createAccount": "Create new account"
+  },
+  "errorsLogin": {
+    "emailRequired": "Email or User name is required.",
+    "emailMinLength": "Must be at least 3 characters.",
+    "passwordRequired": "Password is required.",
+    "passwordPattern": "Must contain at least 8 chars, 1 uppercase, 1 lowercase, 1 number, and 1 special character."
+  },
+  "register": {
+    "title": "Create a new account",
+    "subtitle": "It is quick and easy.",
+    "fullName": "Full Name",
+    "userName": "User Name",
+    "email": "Email",
+    "gender": "Select Gender",
+    "male": "Male",
+    "female": "Female",
+    "date": "Select Date",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "submit": "Create New Account",
+    "haveAccount": "I already have an account"
+  },
+  "errorsRegister": {
+    "nameRequired": "Full Name is required.",
+    "nameMinLength": "Name must be at least 3 characters",
+    "emailRequired": "Email is required.",
+    "emailInvalid": "Please enter a valid email address.",
+    "genderRequired": "Please select your gender.",
+    "dateRequired": "Please select your date of birth.",
+    "passwordRequired": "Password is required.",
+    "passwordPattern": "Must contain at least 8 chars, 1 uppercase, 1 lowercase, 1 number, and 1 special character.",
+    "confirmPasswordRequired": "Please confirm your password.",
+    "passwordMismatch": "Passwords do not match."
+  }
+}
