@@ -1,0 +1,101 @@
+<div class="p-6 bg-gray-50 min-h-screen my-15">
+
+  <!-- Header -->
+  <div class="flex justify-between items-center mb-6">
+    <div>
+      <h2 class="text-2xl font-bold text-gray-900">Notifications</h2>
+      <p class="text-gray-500 text-sm">
+        Realtime updates for likes, comments, shares, and follows.
+      </p>
+    </div>
+
+    <button (click)="markAllAsRead()"
+      class="flex items-center gap-2 px-4 py-2 text-sm font-medium bg-gray-100 hover:bg-gray-200 rounded-lg">
+      ✔ Mark all as read
+    </button>
+  </div>
+
+  <!-- Tabs -->
+  <div class="flex gap-3 mb-6">
+    <button (click)="selectedTab = 'all'"
+      [ngClass]="selectedTab === 'all' ? 'bg-blue-500 text-white' : 'bg-gray-200 text-gray-700'"
+      class="px-4 py-2 text-sm font-medium rounded-full">
+      All
+    </button>
+
+    <button (click)="selectedTab = 'unread'"
+      [ngClass]="selectedTab === 'unread' ? 'bg-blue-500 text-white' : 'bg-gray-200 text-gray-700'"
+      class="px-4 py-2 text-sm font-medium rounded-full">
+      Unread
+      <span class="ml-1 bg-gray-300 text-xs px-2 py-0.5 rounded-full">
+        {{ getUnreadCount() }}
+      </span>
+    </button>
+  </div>
+
+  <!-- Notifications -->
+  <div class="space-y-4">
+
+    @for (notificate of filteredNotifications; track $index) {
+
+    <div
+      class="flex justify-between items-center p-4 rounded-xl transition"
+      [ngClass]="notificate.isRead ? 'bg-white' : 'bg-blue-50 hover:bg-blue-100'">
+
+      <!-- Left -->
+      <div class="flex items-center gap-4">
+
+        <!-- Avatar -->
+        <img [src]="notificate.actor.photo"
+          class="w-12 h-12 rounded-full object-cover" />
+
+        <!-- Content -->
+        <div>
+          <p class="text-sm text-gray-800">
+            <span class="font-semibold">{{ notificate.actor.name }}</span>
+            {{ getActionText(notificate.type) }}
+          </p>
+
+          <p class="text-sm text-gray-500">
+            {{ notificate.entity?.name || '' }}
+          </p>
+
+          <div class="flex items-center gap-2 mt-2">
+
+            <!-- Icon -->
+            <div class="w-8 h-8 flex items-center justify-center bg-white rounded-lg border">
+              @switch (notificate.type) {
+                @case ('like_post') { <i class="fa-solid fa-heart text-red-500"></i> }
+                @case ('follow_user') { <i class="fa-solid fa-user text-blue-500"></i> }
+                @case ('share_post') {  <i class="fa-solid fa-share text-green-500"></i> }
+                @default {  <i class="fa-solid fa-bell text-gray-500"></i> }
+              }
+            </div>
+
+            <!-- Button -->
+            <button *ngIf="!notificate.isRead"
+              (click)="markAsRead(notificate._id)"
+              class="px-3 py-1 text-xs font-medium border rounded-lg bg-white hover:bg-gray-100">
+              ✔ Mark as read
+            </button>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Right -->
+      <div class="flex items-center gap-3">
+        <span class="text-sm text-gray-400">
+          {{ notificate.createdAt | date:'short' }}
+        </span>
+
+        <span *ngIf="!notificate.isRead"
+          class="w-2 h-2 bg-blue-500 rounded-full"></span>
+      </div>
+    </div>
+
+    }
+
+  </div>
+
+</div>

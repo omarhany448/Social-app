@@ -1,0 +1,260 @@
+<section class="bg-gray-100 min-h-screen pb-10">
+  <!-- Cover -->
+  <div class="h-56 bg-gradient-to-r from-blue-900 to-blue-400 rounded-b-3xl"></div>
+
+  <!-- Profile Card -->
+  <div class="max-w-6xl mx-auto -mt-24 relative z-10">
+    <div class="bg-white rounded-2xl shadow-md p-6">
+      <!-- Header -->
+      <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-6">
+        <div class="flex items-center gap-4">
+          <img
+            [src]="profileData.photo"
+            class="w-24 h-24 rounded-full border-4 border-white shadow"
+          />
+
+          <div>
+            <h2 class="text-2xl font-bold text-gray-800">
+              {{ profileData.name }}
+            </h2>
+
+            <p class="text-gray-500">{{ profileData.username }}</p>
+
+            <button
+              class="mt-2 text-sm text-blue-600 border border-blue-200 px-3 py-1 rounded-lg hover:bg-blue-50"
+            >
+              Route Posts member
+            </button>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="flex gap-4">
+          <div class="bg-gray-50 p-4 rounded-xl text-center w-28 border">
+            <p class="text-gray-500 text-sm">FOLLOWERS</p>
+            <h3 class="text-xl font-bold">{{ profileData.followersCount }}</h3>
+          </div>
+
+          <div class="bg-gray-50 p-4 rounded-xl text-center w-28 border">
+            <p class="text-gray-500 text-sm">FOLLOWING</p>
+            <h3 class="text-xl font-bold">{{ profileData.followingCount }}</h3>
+          </div>
+
+          <div class="bg-gray-50 p-4 rounded-xl text-center w-28 border">
+            <p class="text-gray-500 text-sm">BOOKMARKS</p>
+            <h3 class="text-xl font-bold">{{ profileData.bookmarksCount }}</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- About -->
+      <div class="grid md:grid-cols-2 gap-6 mt-6">
+        <div class="border rounded-xl p-4 bg-gray-50">
+          <h3 class="font-semibold text-gray-700 mb-3">About</h3>
+
+          <p class="text-gray-600 flex items-center gap-2 mb-2">
+            <i class="fa-solid fa-envelope text-gray-500"></i>
+            {{ profileData.email }}
+          </p>
+
+          <p class="text-gray-600 flex items-center gap-2">
+            <i class="fa-solid fa-user text-gray-500"></i>
+            Active on Route Posts
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-4">
+          <div class="border rounded-xl p-4 bg-gray-50 flex justify-between">
+            <span class="text-gray-600">MY POSTS</span>
+            <span class="font-bold">{{ myPosts.length }}</span>
+          </div>
+
+          <div class="border rounded-xl p-4 bg-gray-50 flex justify-between">
+            <span class="text-gray-600">SAVED POSTS</span>
+            <span class="font-bold">0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <!-- <div class="max-w-6xl mx-auto mt-6 bg-white rounded-xl shadow p-4">
+    <div class="flex items-center justify-between">
+      <ul
+        class="flex gap-2 text-sm font-medium text-center"
+        id="tabs-example"
+        data-tabs-toggle="#tabs-content"
+      >
+        <li>
+          <button
+            class="cursor-pointer hover:bg-blue-900 px-4 py-2 bg-blue-600 text-white rounded-lg"
+            data-tabs-target="#posts"
+          >
+            My Posts
+          </button>
+        </li>
+
+        <li>
+          <button
+            class="cursor-pointer hover:bg-gray-300 px-4 py-2 bg-gray-100 rounded-lg"
+            data-tabs-target="#saved"
+          >
+            Saved
+          </button>
+        </li>
+      </ul>
+
+      <span class="bg-blue-100 text-blue-700 text-sm font-medium px-3 py-1 rounded-full">
+        {{ myPosts.length }}
+      </span>
+    </div>
+  </div> -->
+
+  <!-- =========================================== -->
+
+  <div class="max-w-6xl mx-auto mt-6 bg-white rounded-xl shadow p-4">
+  
+  <div class="flex items-center justify-between border-b border-gray-200">
+    
+    <!-- Tabs -->
+    <ul class="flex text-sm font-medium">
+      
+      <!-- My Posts -->
+      <li>
+        <button
+          (click)="activeTab = 'posts'"
+          [ngClass]="activeTab === 'posts' ? activeClass : inactiveClass"
+        >
+          My Posts
+        </button>
+      </li>
+
+      <!-- Saved -->
+      <li>
+        <button
+          (click)="activeTab = 'saved'"
+          [ngClass]="activeTab === 'saved' ? activeClass : inactiveClass"
+        >
+          Saved
+        </button>
+      </li>
+
+    </ul>
+
+    <!-- Count -->
+    <span class="bg-blue-100 text-blue-700 text-sm font-medium px-3 py-1 rounded-full">
+      {{ myPosts.length }}
+    </span>
+
+  </div>
+
+  <!-- Content -->
+  <div class="mt-4">
+    
+    <!-- posts content -->
+    <div *ngIf="activeTab === 'posts'">
+       <!-- My Posts -->
+  @for (item of myPosts; track myPost._id) {
+    <div
+      class="max-w-6xl my-4 mx-auto bg-white rounded-lg shadow-md border border-gray-200 overflow-hidden"
+    >
+      <!-- Header -->
+      <div class="flex items-center p-4">
+        <img
+          [src]="profileData.photo"
+          [alt]="profileData.name"
+          class="w-10 h-10 rounded-full mr-3"
+        />
+        <div>
+          <p class="font-semibold text-gray-900">{{profileData.name}}</p>
+          <p class="text-gray-500 text-sm">{{profileData.username}}</p>
+        </div>
+        <!-- <a href="#" class="ml-auto text-sm text-blue-600 hover:underline">View details</a> -->
+         <button
+            [routerLink]="['/details', myPost._id]"
+            class="font-semibold cursor-pointer ml-auto text-sm text-blue-600 hover:underline"
+          >
+            View details
+          </button>
+      </div>
+
+
+
+      <!-- Caption -->
+      <!-- <div class="px-4 pb-4">
+        <p>test</p>
+      </div> -->
+
+      <!-- Image -->
+      <!-- <div class="w-full bg-gray-900">
+        <img src="/assets/route.png" alt="Post Image" class="w-full object-cover" />
+      </div> -->
+
+
+
+
+      <!-- post content  -->
+
+      <!-- [routerLink]="['/details', myPost._id]" -->
+      <div
+        class="cursor-pointer mx-2 text-[15px] text-slate-900 mb-4"
+      >
+        @if (item.body) {
+          <p>{{ item.body }}</p>
+        }
+        @if (item.image) {
+          <img 
+            [src]="item.image"
+            (click)="openImage(item.image)"
+            class="w-full max-h-90 object-cover rounded shadow mt-2" 
+            alt="" />
+        }
+      </div>
+
+      @if (selectedImage) {
+  <div
+    (click)="closeImage()"
+    class="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+  >
+    <img
+      [src]="selectedImage"
+      (click)="$event.stopPropagation()"
+      class="max-w-[90%] max-h-[90%] rounded-lg shadow-2xl"
+    />
+  </div>
+}
+
+      <!-- Actions -->
+      <div class="flex items-center justify-between p-4 border-t border-gray-200">
+        <button class="flex items-center text-gray-500 hover:text-blue-500">
+          <i class="fa-regular fa-thumbs-up text-lg mx-2"></i>
+          {{item.likesCount}} Likes
+        </button>
+        <button class="flex items-center text-gray-500 hover:text-blue-500">
+          <i class="fa-solid fa-share text-lg mx-2"></i>
+          {{item.sharesCount}} Shares
+        </button>
+        <button class="flex items-center text-gray-500 hover:text-blue-500">
+          <i class="fa-regular fa-message text-lg mx-2"></i>
+          {{item.commentsCount}} Comment
+        </button>
+      </div>
+
+      <!-- Footer -->
+      <div class="px-4 pb-4 text-gray-400 text-xs text-right">Mar 17, 3:43 AM</div>
+    </div>
+  }
+    </div>
+
+    <!-- saved content -->
+    <div *ngIf="activeTab === 'saved'">
+      <p>Saved</p>
+    </div>
+
+  </div>
+
+</div>
+
+  
+</section>

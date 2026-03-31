@@ -1,0 +1,43 @@
+{
+  "login": {
+    "title": "سجل الدخول بسهولة وسرعة",
+    "subtitle": "سجل الدخول واستكمل رحلتك على المنصة",
+    "emailLabel": "اسم المستخدم أو البريد الإلكتروني",
+    "passwordLabel": "كلمة المرور",
+    "loginButton": "تسجيل الدخول",
+    "createAccount": "إنشاء حساب جديد"
+  },
+  "errorsLogin": {
+    "emailRequired": "البريد الإلكتروني أو اسم المستخدم مطلوب",
+    "emailMinLength": "يجب ألا يقل عن 3 أحرف",
+    "passwordRequired": "كلمة المرور مطلوبة",
+    "passwordPattern": "يجب أن تحتوي على 8 أحرف على الأقل، حرف كبير، حرف صغير، رقم، ورمز خاص"
+  },
+  "register": {
+    "title": "إنشاء حساب جديد",
+    "subtitle": "الأمر سريع وسهل",
+    "fullName": "الاسم بالكامل",
+    "userName": "اسم المستخدم",
+    "email": "البريد الإلكتروني",
+    "gender": "اختر النوع",
+    "male": "ذكر",
+    "female": "أنثى",
+    "date": "اختر التاريخ",
+    "password": "كلمة المرور",
+    "confirmPassword": "تأكيد كلمة المرور",
+    "submit": "إنشاء حساب",
+    "haveAccount": "لدي حساب بالفعل"
+  },
+  "errorsRegister": {
+    "nameRequired": "الاسم بالكامل مطلوب",
+    "nameMinLength": "يجب ألا يقل الاسم عن 3 أحرف",
+    "emailRequired": "البريد الإلكتروني مطلوب",
+    "emailInvalid": "يرجى إدخال بريد إلكتروني صحيح",
+    "genderRequired": "يرجى اختيار النوع",
+    "dateRequired": "يرجى اختيار تاريخ الميلاد",
+    "passwordRequired": "كلمة المرور مطلوبة",
+    "passwordPattern": "يجب أن تحتوي على 8 أحرف على الأقل، حرف كبير، حرف صغير، رقم، ورمز خاص",
+    "confirmPasswordRequired": "يرجى تأكيد كلمة المرور",
+    "passwordMismatch": "كلمتا المرور غير متطابقتين"
+  }
+}
